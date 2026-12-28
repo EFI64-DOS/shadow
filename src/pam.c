@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "port_pam.h"
 #include "session.h"
 
@@ -98,7 +98,7 @@ int pam_open_session(pam_handle_t *h,int flags) {
     snprintf(user,sizeof user,"USER=%s",a->name);
     snprintf(home,sizeof home,"HOME=%s",a->home);
     snprintf(shell,sizeof shell,"SHELL=%s",a->shell);
-    char *env[]={user,home,shell,"PATH=C:/bin;C:/usr/bin",NULL};
+    char *env[]={user,home,shell,"PATH=C:/usr/bin;C:/bin",NULL};
     char *args[]={a->shell,NULL};
     execve(a->shell,args,env);
     perror("shell");

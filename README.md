@@ -76,3 +76,7 @@ These are built-in EDOS policies. The port does not load Linux PAM
 modules, provide Linux ABI compatibility or implement the entire shadow
 suite. Supplementary groups, account deletion and automatic password
 change on expired login remain outside this subset.
+
+## License
+
+Original EFI64-DOS contributions use [GPL-2.0-only OR GPL-3.0-or-later](LICENSE), subject to the exceptions listed there.
