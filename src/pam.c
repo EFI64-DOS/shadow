@@ -88,7 +88,12 @@ int pam_authenticate(pam_handle_t *h,int flags) {
 }
 
 int pam_open_session(pam_handle_t *h,int flags) {
-    if (!h || !h->authenticated || flags) return EACCES;
+    if (flags) return EINVAL;
+    return edos_pam_session(h,NULL);
+}
+
+int edos_pam_session(pam_handle_t *h,const char *command) {
+    if (!h || !h->authenticated || (command && h->operation!=ACCOUNT_SU)) return EACCES;
     OsAccount *a=&h->account;
     if (setgid(a->gid) || setuid(a->uid) || efi64dos_syscall(SYS_CHDIR,(uintptr_t)a->home,0,0)) {
         perror("session");
@@ -98,8 +103,9 @@ int pam_open_session(pam_handle_t *h,int flags) {
     snprintf(user,sizeof user,"USER=%s",a->name);
     snprintf(home,sizeof home,"HOME=%s",a->home);
     snprintf(shell,sizeof shell,"SHELL=%s",a->shell);
-    char *env[]={user,home,shell,"PATH=C:/usr/bin;C:/bin",NULL};
-    char *args[]={a->shell,NULL};
+    char *env[]={user,home,shell,"PATH=C:/usr/bin;C:/bin",
+                 "TERM=edos-256color","COLORTERM=truecolor",NULL};
+    char *args[]={a->shell,command?"-c":NULL,(char *)command,NULL};
     execve(a->shell,args,env);
     perror("shell");
     return 1;

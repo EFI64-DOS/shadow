@@ -14,6 +14,7 @@ int pam_start(const char *,const char *,const struct pam_conv *,pam_handle_t **)
 int pam_end(pam_handle_t *,int);
 int pam_authenticate(pam_handle_t *,int);
 int pam_chauthtok(pam_handle_t *,int);
+int edos_pam_session(pam_handle_t *,const char *command);
 int pam_open_session(pam_handle_t *,int);
 const char *pam_strerror(pam_handle_t *,int);
 extern const struct pam_conv conv;

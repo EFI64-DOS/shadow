@@ -8,7 +8,13 @@ and expiry checks. The password change and non-interactive conversations
 come from shadow's PAM helpers. CHPASSWD.EXE builds the PAM path of
 upstream chpasswd. The interactive programs use native EDOS front ends.
 
-## Provisioning
+## Installed systems
+
+Setup creates the first administrator and locks direct root password login.
+Use `sudo -i` with your own password. Use `su NAME` or `su NAME -c command`
+to switch to another account. Non-root callers authenticate as the target.
+
+## Provisioning an unconfigured development image
 
 Use a writable EFS installation, a CPU with RDRAND (QEMU `-cpu max`),
 and the matching kernel and utilities. The unconfigured system boots as
