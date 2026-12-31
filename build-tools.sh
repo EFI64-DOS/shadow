@@ -37,7 +37,7 @@ case " $* " in
     *" -shared "*) set -- "$@" -L"$root/lib" -lc ;;
     *) set -- "$@" -pie "$root/lib/crt1.o" -L"$root/lib" -lc -Wl,--dynamic-linker=/lib/ld-musl-x86_64.so.1 ;;
 esac
-exec clang --target=x86_64-linux-musl -fuse-ld=lld -Wno-unused-command-line-argument --sysroot="$root" -nostdlib -fPIC -isystem "$root/include" "$@"
+exec clang --target=x86_64-linux-musl -fuse-ld=lld -Wno-unused-command-line-argument --sysroot="$root" -nostdlib -fPIC -I"$root/include" "$@"
 CC
 chmod +x cc
 # musl's lckpwdf is a no-op. Use shadow's own EFS hard-link lock protocol.
