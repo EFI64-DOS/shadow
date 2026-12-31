@@ -6,7 +6,31 @@ the selected files into the build tree and applies `edos.patch` there.
 The kernel uses shadow's passwd and shadow parsers, account name validation
 and expiry checks. The password change and non-interactive conversations
 come from shadow's PAM helpers. CHPASSWD.EXE builds the PAM path of
-upstream chpasswd. The interactive programs use native EDOS front ends.
+upstream chpasswd. The interactive login, su and passwd programs use native EDOS front ends.
+
+## Account administration
+
+The installer also ships upstream Shadow 4.18.0 useradd, userdel, usermod,
+groupadd, groupdel, groupmod, chage, gpasswd, grpck, pwck, pwconv and
+grpconv as dynamically linked x86-64 ELF programs. The shadow-tools target
+downloads a pinned release archive with generated configure scripts, checks
+its SHA-256 and builds against the guest SysV musl loader. It uses Shadow's
+hard-link locks on EFS. The upstream command parsers and help are retained.
+Mail spool creation is disabled and the default shell is /bin/sh.exe.
+Use the native passwd utility for EFI64-DOS password verifiers.
+
+Run administration commands as root. For example, on a disposable system
+use the following commands to create, rename and remove a test account.
+
+```sh
+useradd -m -s /bin/sh.exe demo
+usermod -l example demo
+userdel -r example
+```
+
+The last command deletes the account's home and its contents. The mail
+spool warning is expected when there is no local mailbox. A rename alone
+leaves the home directory name unchanged.
 
 ## Installed systems
 
@@ -23,22 +47,21 @@ non-echoing prompts.
 
 ```sh
 passwd root 0
-useradd -u 1000 alice
+useradd -u 1001 alice
 passwd alice
 passwd -S alice
 login alice
 ```
 
 * `passwd NAME UID [GID]` creates an account with a password.
-  `useradd -u UID NAME` creates a locked account with GID equal to UID.
-  The kernel creates a private home. Set a password to enable the account.
+  `useradd -u UID NAME` creates a locked account. The supplied login.defs
+  enables private user groups and creates a home by default. Set a password to enable the account.
 * `passwd [NAME]` changes a password. Non-root users must supply their
   current password and can change only their own account.
 * `passwd -l NAME` and `passwd -u NAME` lock and unlock a password.
   `passwd -S NAME` prints the lock state and maximum age in days.
 * `chage -M DAYS NAME` sets the maximum password age.
   `chage -E DAY NAME` sets an absolute expiry in days since 1970-01-01.
-  The root account cannot be locked or expired with these controls.
   A root password reset or age adjustment is needed to recover an expired
   login. Check the system clock before setting expiration dates.
 * `chpasswd` accepts newline-terminated `name:password` records on stdin
@@ -79,9 +102,9 @@ Unknown rules fail closed.
 | /etc/pam.d/su | `auth required pam_wheel gid=10` | Require primary GID 10 for non-root su to root |
 
 These are built-in EDOS policies. The port does not load Linux PAM
-modules, provide Linux ABI compatibility or implement the entire shadow
-suite. Supplementary groups, account deletion and automatic password
-change on expired login remain outside this subset.
+modules. The group database records supplementary memberships, but
+the kernel's file permission checks use the primary group. Linux-specific
+security frameworks and the full Shadow suite are outside this port.
 
 ## License
 

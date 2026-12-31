@@ -1,0 +1,50 @@
+menuconfig SHADOW_TOOLS
+    bool "Full shadow account maintenance commands"
+    help
+      Requires the local shadow release tarball in offline mode.
+
+if SHADOW_TOOLS
+config APP_USERADD
+    bool "useradd"
+    default y
+config APP_USERDEL
+    bool "userdel"
+    default y
+config APP_USERMOD
+    bool "usermod"
+    default y
+config APP_GROUPADD
+    bool "groupadd"
+    default y
+config APP_GROUPDEL
+    bool "groupdel"
+    default y
+config APP_GROUPMOD
+    bool "groupmod"
+    default y
+config APP_CHAGE
+    bool "chage"
+    default y
+config APP_GPASSWD
+    bool "gpasswd"
+    default y
+config APP_GRPCK
+    bool "grpck"
+    default y
+config APP_PWCK
+    bool "pwck"
+    default y
+config APP_PWCONV
+    bool "pwconv"
+    default y
+config APP_GRPCONV
+    bool "grpconv"
+    default y
+endif
+if SHADOW_TOOLS
+config SHADOW_TOOLS_OPTIONS
+    string "Additional upstream configure options"
+    help
+      Arguments for the target configure script, for example --disable-nls.
+      Use whitespace between options. Target ABI and install paths are fixed.
+endif
