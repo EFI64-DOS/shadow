@@ -1,5 +1,6 @@
 menuconfig SHADOW_TOOLS
     bool "Full shadow account maintenance commands"
+    default y if STANDARD || DESKTOP
     help
       Requires the local shadow release tarball in offline mode.
 
